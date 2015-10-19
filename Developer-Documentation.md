@@ -26,7 +26,7 @@ integration tests have been moved out of the open source project, leaving behind
 
 The best approach to unit test design for a given SCM Connector probably depends on how that SCM Connector is implemented. Two different approaches have been used for unit testing:
 
-1. For connectors that invoke a command line client executable: Pass in (via constructor argument) a mock CommandLineExecutor (MockCommandLineExecutor) to verify
+1. For connectors that invoke a command line client executable: Pass in (via constructor argument) a mock CommandLineExecutor (MockCommandLineExecutor) and use it to verify
 that the connector executes the expected SCM Commands. Examples of this approach: GitConnectorTest, TeamFoundationConnectorTest. This
 approach could also be used for the SVN and Mercurial connectors.
 1. For connectors that call a client library to interact with the SCM: Mock the client library using mockito. An example of this approach: CVSConnectorTest.
