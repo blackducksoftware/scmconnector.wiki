@@ -18,14 +18,11 @@ ProtexRunner uses a ProjectCreator to talk to Protex. It uses one of two impleme
 * LocalProjectCreator - An implementation for invoking Protex analysis locally via the SDK.
 * RemoteProjectCreator - An implementation for invoking Protex analysis remotely via the protex plugin integration.
 
-## Unit Tests
-
-Prior to being open sourced, the automated testing of this utility relied heavily on integration tests. To avoid burdening the open source project with dependencies on a Protex test server and several SCM test servers, those
-integration tests have been moved out of the open source project, leaving behind a need for unit tests.
+## Unit Testing a new SCM Connector
 
 The best approach to unit testing for a given SCM Connector probably depends on how that SCM Connector is implemented. Two different approaches have been used in the existing unit tests:
 
 1. For connectors that invoke a command line client executable: Pass in (via constructor argument) a mock CommandLineExecutor (perhaps MockCommandLineExecutor or a more specialized subclass of it) and use it to verify
 that the connector executes the expected SCM Commands. Examples of this approach: GitConnectorTest, TeamFoundationConnectorTest, SubversionConnectorTest. This
 approach could also be used for the Mercurial connector.
-1. For connectors that call a client library to interact with the SCM (and interfaces do not exist for all client library classes used): Mock the client library objects using mockito. An example of this approach: CVSConnectorTest. To prepare the Connector for this: Construction of client library objects probably needs to be moved to one-line object creation methods as described [here](https://code.google.com/p/mockito/wiki/MockingObjectCreation) under "Pattern 1 - using one-line methods for object creation".
+1. For connectors that call a client library to interact with the SCM (and interfaces do not exist for all client library classes used): Mock the client library objects using mockito. Examples of this approach: CVSConnectorTest, PerforceConnectorTest. To prepare the Connector for this: Construction of client library objects probably needs to be moved to one-line object creation methods as described [here](https://code.google.com/p/mockito/wiki/MockingObjectCreation) under "Pattern 1 - using one-line methods for object creation".
