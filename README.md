@@ -273,15 +273,15 @@ Required:
 
 Possible values for connector.x.class:
 
-1. com.blackducksoftware.proserv.integrations.filesystem.FileSystemConnector
-1. com.blackducksoftware.proserv.integrations.cvs.CVSConnector
-1. com.blackducksoftware.proserv.integrations.ftp.FTPConnector
-1. com.blackducksoftware.proserv.integrations.git.GitConnector
-1. com.blackducksoftware.proserv.integrations.mercurial.MercurialConnector
-1. com.blackducksoftware.proserv.integrations.perforce.PerforceConnector
-1. com.blackducksoftware.proserv.integrations.subversion.SubversionConnector
-1. com.blackducksoftware.proserv.integrations.teamfoundation.TeamFoundationConnector
-1. com.blackducksoftware.proserv.integrations.nop.NOPConnector
+1. com.blackducksoftware.tools.scmconnector.integrations.filesystem.FileSystemConnector
+1. com.blackducksoftware.tools.scmconnector.integrations.cvs.CVSConnector
+1. com.blackducksoftware.tools.scmconnector.integrations.ftp.FTPConnector
+1. com.blackducksoftware.tools.scmconnector.integrations.git.GitConnector
+1. com.blackducksoftware.tools.scmconnector.integrations.mercurial.MercurialConnector
+1. com.blackducksoftware.tools.scmconnector.integrations.perforce.PerforceConnector
+1. com.blackducksoftware.tools.scmconnector.integrations.subversion.SubversionConnector
+1. com.blackducksoftware.tools.scmconnector.integrations.teamfoundation.TeamFoundationConnector
+1. com.blackducksoftware.tools.scmconnector.integrations.nop.NOPConnector
 
 * connector.x.root: The utility will checkout files from the SCM into this directory. (Exception: In the case of the NOPConnector, the source code must already be in this directory.) When the SCM Connector is running on the same machine as Protex, this must be a relative path. When the SCM Connector is running on a different machine, this path can be either relative or absolute. 
 
