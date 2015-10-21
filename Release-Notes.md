@@ -1,3 +1,6 @@
+## Version 1.5.0 (Released: 10/21/2015)
+
+* Open sourced.
 
 ## Version 1.4.13 (Released: 9/2/2015)
 Bug Fixed:
