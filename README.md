@@ -355,29 +355,29 @@ As each sheet is populated, each column in the sheet will be populated with the 
 
 ## FileSystemConnector
 
-**connector.x.repositoryURL**: File path of the existing source code on disk.
+* **connector.x.repositoryURL**: File path of the existing source code on disk.
 
 ## CVSConnector
 
-**connector.x.server**: hostname of the CVS server  
-**connector.x.port**: port number of the CVS server, default is 2401 
-**connector.x.user**: user account to authenticate against the CVS server 
-**connector.x.password**: CVS user password. See the Password Encryption section above.
-**connector.x.repositoryURL**: URL location of the CVS repository 
-**connector.x.module**: name of the module to checkout from the repository
+* **connector.x.server**: hostname of the CVS server  
+* **connector.x.port**: port number of the CVS server, default is 2401 
+* **connector.x.user**: user account to authenticate against the CVS server 
+* **connector.x.password**: CVS user password. See the Password Encryption section above.
+* **connector.x.repositoryURL**: URL location of the CVS repository 
+* **connector.x.module**: name of the module to checkout from the repository
 
 ## FTPConnector
 
-connector.x.server: hostname of the FTP server
-connector.x.path: path of the folder to download on the FTP server
-connector.x.user: user account to authenticate against the FTP server
-connector.x.password: FTP user password. See the Password Encryption section above.
+* **connector.x.server**: hostname of the FTP server
+* **connector.x.path**: path of the folder to download on the FTP server
+* **connector.x.user**: user account to authenticate against the FTP server
+* **connector.x.password**: FTP user password. See the Password Encryption section above.
 
 ## GITConnector
 
 Requirement: git command line client.
 
-connector.x.repositoryURL: URL location of the GIT repository e.g "git://github.com/schacon/grit.git", exactly as you would include in a git command from the command line, unless prefer to specify the username/password (if required) via properties rather than in the URL (so that the password may be encrypted in the file. To specify the username and/or password via properties, see connector.x.user and connector.x.password below.
+* **connector.x.repositoryURL**: URL location of the GIT repository e.g "git://github.com/schacon/grit.git", exactly as you would include in a git command from the command line, unless prefer to specify the username/password (if required) via properties rather than in the URL (so that the password may be encrypted in the file. To specify the username and/or password via properties, see connector.x.user and connector.x.password below.
 
 The Git connector supports:
 
@@ -394,12 +394,12 @@ SCM Operations:
  
  Optional properties: 
 
-* connector.x.user: Git user account. Does not need to be supplied if it is not required or is included in the repositoryURL string. If supplied, it will be inserted into the URL automatically. For example: if user is set to "myusername" and the URL does not already contain an "@" character: ```https://github.com/testrepo/test``` becomes ```https://myusername@github.com/testrepo/test```.
-* connector.x.password: Git user password. See the Password Encryption section above. Not required if the corresponding git clone command (from the command line) does not require a password (such as, for example, when SSH authentication using a public/private key pair is being used), or if the username and/or password is included in the value of connector.x.repositoryURL. If supplied, it will be inserted into the URL with the username automatically. For example: if user is set to "myusername" and password is set to "mypassword" and the URL does not already contain an "@" character: ```https://github.com/testrepo/test``` becomes ```https://myusername:mypassword@github.com/testrepo/test```.
+* **connector.x.user**: Git user account. Does not need to be supplied if it is not required or is included in the repositoryURL string. If supplied, it will be inserted into the URL automatically. For example: if user is set to "myusername" and the URL does not already contain an "@" character: ```https://github.com/testrepo/test``` becomes ```https://myusername@github.com/testrepo/test```.
+* **connector.x.password**: Git user password. See the Password Encryption section above. Not required if the corresponding git clone command (from the command line) does not require a password (such as, for example, when SSH authentication using a public/private key pair is being used), or if the username and/or password is included in the value of connector.x.repositoryURL. If supplied, it will be inserted into the URL with the username automatically. For example: if user is set to "myusername" and password is set to "mypassword" and the URL does not already contain an "@" character: ```https://github.com/testrepo/test``` becomes ```https://myusername:mypassword@github.com/testrepo/test```.
 
-* connector.x.branch: the branch to checkout.
-* connector.x.sha: the commit (specified by SHA-1 value) to checkout. 
-* connector.x.tag: the tag to checkout.
+* **connector.x.branch**: the branch to checkout.
+* **connector.x.sha**: the commit (specified by SHA-1 value) to checkout. 
+* **connector.x.tag**: the tag to checkout.
 
 (Specify none or one of the branch, sha, and tag properties. If you specify none of them, the master branch will be checked out by default.)
 
@@ -407,47 +407,47 @@ SCM Operations:
 
 Requirement: svn command line client 1.7.1 or higher installed. 
 
-connector.x.repositoryURL: URL location of the SVN repository e.g " http://mamba-vm/repos/AlphaFS-1.0Beta-Src/ "
+**connector.x.repositoryURL**: URL location of the SVN repository e.g " http://mamba-vm/repos/AlphaFS-1.0Beta-Src/ "
 
 Optional Parameters:  
 
-connector.x.user: user account to authenticate against the SVN server
-connector.x.password: SVN user password. See the **Password Encryption** section above.
-connector.x.flags: comma separated list of flags to add the svn command
+* **connector.x.user**: user account to authenticate against the SVN server
+* **connector.x.password**: SVN user password. See the **Password Encryption** section above.
+* **connector.x.flags**: comma separated list of flags to add the svn command
 
 ## PerforceConnector
 
 Requirement: p4 command line client installed and that a client session exists.
 
-connector.x.port: representation of the scm-win:1666 
-connector.x.client: name of the client session to use for the checkout 
-connector.x.user: user account to authenticate against the Perforce server
-connector.x.password: Perforce user password. See the Password Encryption section above.
+* **connector.x.port**: representation of the scm-win:1666 
+* **connector.x.client**: name of the client session to use for the checkout 
+* **connector.x.user**: user account to authenticate against the Perforce server
+* **connector.x.password**: Perforce user password. See the Password Encryption section above.
 
 Optional Parameters:  
 
-connector.x.charset: Character set used for translation of unicode files 
-connector.x.executable: path of the p4 executable
-connector.x.fingerprint: Fingerprint of the SSL server.
+* **connector.x.charset**: Character set used for translation of unicode files 
+* **connector.x.executable**: path of the p4 executable
+* **connector.x.fingerprint**: Fingerprint of the SSL server.
 
 Example
 
-connector.0.port=scm-win:1666
-connector.0.client=myWorkspace
-connector.0.user=blackduck
-connector.0.password=blackduck
-connector.0.new_project_name=MyProtexProject
+* **connector.0.port**=scm-win:1666
+* **connector.0.client**=myWorkspace
+* **connector.0.user**=blackduck
+* **connector.0.password**=blackduck
+* **connector.0.new_project_name**=MyProtexProject
 
 ## MercurialConnector
 
 Requirement: hg command line client installed. 
 
-connector.repositoryURL: full path of the Mercurial repository e.g "   http://mamba-vm:8000/usr/src/hg/repos/SampleFiles   "
+* **connector.repositoryURL**: full path of the Mercurial repository e.g "   http://mamba-vm:8000/usr/src/hg/repos/SampleFiles   "
 
 Optional Parameters:
 
-connector.x.user: user account to authenticate against the Mercurial server
-connector.x.password: Mercurial user password. See the Password Encryption section above.
+* **connector.x.user**: user account to authenticate against the Mercurial server
+* **connector.x.password**: Mercurial user password. See the Password Encryption section above.
 
 Note:  Mercurial, like GIT generally uses SSH for authentication.  If you wish to use http authentication, provide the username/password via properties instead of putting them into the URL.
 
@@ -455,11 +455,11 @@ Note:  Mercurial, like GIT generally uses SSH for authentication.  If you wish t
 
 Requirement: Team Foundation Explorer Everywhere cross-platform, command-line client installed and registered.
 
-connector.x.server: URL of the TFS server e.g http://scm-win:8800/tfs. This value should not include the collection name (the utility appends the collection name to this value).
-connector.x.collection: name of the collection where the project is stored, e.g DefaultCollection
-connector.x.view: name of the project surrounded in forward slashes. For example: connector.0.view=/Your Project/
-connector.x.workspace: name of the workspace for the checkout on the local machine, which may or may not exist already. The utility will create it if it does not exist.
-connector.x.executable: full path of the tf command executable e.g C:\\TEE-CLC-10.0.0\\tf.cmd
+* **connector.x.server**: URL of the TFS server e.g http://scm-win:8800/tfs. This value should not include the collection name (the utility appends the collection name to this value).
+* **connector.x.collection**: name of the collection where the project is stored, e.g DefaultCollection
+* **connector.x.view**: name of the project surrounded in forward slashes. For example: connector.0.view=/Your Project/
+* **connector.x.workspace**: name of the workspace for the checkout on the local machine, which may or may not exist already. The utility will create it if it does not exist.
+* **connector.x.executable**: full path of the tf command executable e.g C:\\TEE-CLC-10.0.0\\tf.cmd
 
 ## NOPConnector
 
