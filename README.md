@@ -85,11 +85,11 @@ The property skip.email.if.no.deltas is obsolete as of version 1.4.11, and must 
 
 The content of the email is driven by an email template file. The email template file is an XML with a root element ```<email>``` that has the following child elements:
 
-	```<from>```: The sender's email address. 
-	```<to>```: The recipient's email address. 
-	```<subject>```: The subject line.
-	```<style>```: The style to apply to the email body.
-	```<body>```: The email body.
+	<from>: The sender's email address. 
+	<to>: The recipient's email address. 
+	<subject>: The subject line.
+	<style>: The style to apply to the email body.
+	<body>: The email body.
 
 Variable references (```${varname}```) that appear in the email template file are substituted during pre-processing. These values fall into two categories:
 
@@ -207,38 +207,38 @@ Git, using ssh protocol with public/private key: If the Git operation seems to h
 
 Required:
 
-* protex.server.name: URL to access Protex server. Example: https://myserver.mydomain.com. If you omit the protocol prefix (https:// or http://), the SCM Connector will try to use https. Therefore, if the protocol is http, the protocol prefix (http://) is required. If the protocol is https, the protocol prefix (https://) is optional.
-* protex.user.name: username to login to Protex server
-* protex.password: Protex user password. See the Password Encryption section above.
-* protex.run_rapidid: boolean value (true or false) indicating whether to enable Rapid ID for the project
+* **protex.server.name**: URL to access Protex server. Example: https://myserver.mydomain.com. If you omit the protocol prefix (https:// or http://), the SCM Connector will try to use https. Therefore, if the protocol is http, the protocol prefix (http://) is required. If the protocol is https, the protocol prefix (https://) is optional.
+* **protex.user.name**: username to login to Protex server
+* **protex.password**: Protex user password. See the Password Encryption section above.
+* **protex.run_rapidid**: boolean value (true or false) indicating whether to enable Rapid ID for the project
 
 Optional: 
 
-* protex.password.isencrypted=false: add this property if you want the protex password to be left in plain text (otherwise it will be encrypted).
-* smtp.address: hostname of the SMTP server to send email notifications for analysis completion and error conditions
-* smtp.from: FROM email address appearing in the email notifications
-* smtp.to: recipient(s) of the email notifications: a comma-separated list of email recipients
-* smtp.protocol: optional parameter, defaults to "smtp" but can be changed to "smtps"
-* smtp.port: optional parameter, defaults to "25"
-* smtp.user_auth: optional parameter, defaults to "false". Specifies whether SMTP requires authentication
-* smtp.username: username when SMTP authentication is used
-* smtp.password: SMTP authentication password. See the Password Encryption section above.
-* smtp.password.isencrypted=false: add this property if you want the smtp password to be left in plain text (otherwise it will be encrypted).
-* email.content.file.path: file path of the email template file. Default: properties/notifications.xml
-* email.trigger.rules: a comma-separated list of rules (no whitespace). Default: ALWAYS. Supported rules: 
+* **protex.password.isencrypted**=false: add this property if you want the protex password to be left in plain text (otherwise it will be encrypted).
+* **smtp.address**: hostname of the SMTP server to send email notifications for analysis completion and error conditions
+* **smtp.from**: FROM email address appearing in the email notifications
+* **smtp.to**: recipient(s) of the email notifications: a comma-separated list of email recipients
+* **smtp.protocol**: optional parameter, defaults to "smtp" but can be changed to "smtps"
+* **smtp.port**: optional parameter, defaults to "25"
+* **smtp.user_auth**: optional parameter, defaults to "false". Specifies whether SMTP requires authentication
+* **smtp.username**: username when SMTP authentication is used
+* **smtp.password**: SMTP authentication password. See the Password Encryption section above.
+* **smtp.password.isencrypted**=false: add this property if you want the smtp password to be left in plain text (otherwise it will be encrypted).
+* **email.content.file.path**: file path of the email template file. Default: properties/notifications.xml
+* **email.trigger.rules**: a comma-separated list of rules (no whitespace). Default: ALWAYS. Supported rules: 
  * ALWAYS (the default): if configured, or if the "email.trigger.rules" property is not set, the utility will send email after every scan.
  * ANY_DELTA: if configured, will send email if any delta value != 0.
  * NEW_PENDING_ID: if configured, will send email if any pending ID delta value is > 0.
  * NEW_RAPID_ID: if configured, will send email if the RapidID delta count is > 0.
  * NEW_FILE: if configured, will send email if the File delta count is > 0.
  * NEVER: if configured, will never send email. Overrides any other rules.
-* protex.home_directory: Location of where Protex looks for sources, only used if running the tool on the same host.  Otherwise ignored.  Default: /home/blackduck
-* perform.aggregate.scan:
+* **protex.home_directory**: Location of where Protex looks for sources, only used if running the tool on the same host.  Otherwise ignored.  Default: /home/blackduck
+* **perform.aggregate.scan**:
  * If omitted or set to false: A Protex analysis will be performed for each connector specified in the configuration file for which the property connector.x.new_project_name is set.
  * If set to true: Protex analysis will be performed only once, after the last SCM connector sync. This can be used to aggregate files from multiple SCM repositories into a single directory, and then scan them. To do this, be sure to set all connector.x.root properties to the same value, so the source files from all of the repositories will be written into the same directory. The Protex project used for the scan will be the value of the last (highest value of x) connector.x.new_project_name property.
  * In versions 1.4.1 through 1.4.5: In order for this feature to work correctly, the connectors must be numbered starting from 0 without any skipped connector numbers. While this is not a requirement for the SCM Connector in general, it is required for this feature to work correctly in all versions between 1.4.1 and 1.4.5 inclusive. If any connector numbers are skipped, the source code will be checked out, but no project creation/analysis will occur. 
-* notification.substitution.```<i>```.variable,
-* notification.substitution.```<i>```.value:
+* **notification.substitution.**```<i>```**.variable**,
+* **notification.substitution.**```<i>```**.value**:
  * By specifying pairs of notification substitution variables/values AND customizing the file properties/notifications.xml, you can customize the analysis summary notification email body. You can specify as many variable/value pairs as you need, substituting ```<i>``` in the property names above with a zero-based index. The index values must be sequential (no gaps) starting at 0. Use the 
 ```notification.substitution.<i>.variable``` property to specify a variable name, and the ```notification.substitution.<i>.value``` property to specify its value. Then insert a reference to that variable into notification.xml in the form ```${<variablename>}```. For example, you could put the following in your config file:
 
@@ -249,15 +249,15 @@ Optional:
  
 and then insert into the email body in notification.xml content such as the following:
 
-	```<p>This scan was performed for ${team} team within ${department}.</p>```
+	<p>This scan was performed for ${team} team within ${department}.</p>
 
 When it generates email notifications, the utility will convert the content above to:
 
 	<p>This scan was performed for Core Product team within Engineering.</p>
 
-* max.connector.index: Set to the maximum connector index that the utility will look for in the configuration file. Default=1000.
-* protex.sdk.timeout: The SDK timeout in milliseconds.
-* protex.sdk.cxf.children: The Maximum Number of Child Elements value. Default is 50000.
+* **max.connector.index**: Set to the maximum connector index that the utility will look for in the configuration file. Default=1000.
+* **protex.sdk.timeout**: The SDK timeout in milliseconds.
+* **protex.sdk.cxf.children**: The Maximum Number of Child Elements value. Default is 50000.
 
 ## Connector Properties
 
@@ -269,7 +269,7 @@ The common properties for all connectors:
 
 Required:
 
-* connector.x.class: Specifies the SCM Technology used.
+* **connector.x.class**: Specifies the SCM Technology used.
 
 Possible values for connector.x.class:
 
@@ -283,12 +283,12 @@ Possible values for connector.x.class:
 1. com.blackducksoftware.tools.scmconnector.integrations.teamfoundation.TeamFoundationConnector
 1. com.blackducksoftware.tools.scmconnector.integrations.nop.NOPConnector
 
-* connector.x.root: The utility will checkout files from the SCM into this directory. (Exception: In the case of the NOPConnector, the source code must already be in this directory.) When the SCM Connector is running on the same machine as Protex, this must be a relative path. When the SCM Connector is running on a different machine, this path can be either relative or absolute. 
+* **connector.x.root**: The utility will checkout files from the SCM into this directory. (Exception: In the case of the NOPConnector, the source code must already be in this directory.) When the SCM Connector is running on the same machine as Protex, this must be a relative path. When the SCM Connector is running on a different machine, this path can be either relative or absolute. 
 
 Optional:
 
-* connector.x.new_project_name: the name of the Protex project to create for the scan of the SCM checkout. If omitted, this connector only performs the SCM checkout; no Protex project creation or analysis will be performed.
-* connector.x.project_template_name: optional parameter to specify the name of the project you wish to clone.
+* **connector.x.new_project_name**: the name of the Protex project to create for the scan of the SCM checkout. If omitted, this connector only performs the SCM checkout; no Protex project creation or analysis will be performed.
+* **connector.x.project_template_name**: optional parameter to specify the name of the project you wish to clone.
 If this property's value is set to a valid Protex project name, the SCM Connector utility will initialize the new Protex project by cloning the project named by this property. The clone operation will be performed with the following options enabled:
 	* Include Assigned Users in Clone
 	* Include Identifications in Clone
@@ -297,12 +297,12 @@ In addition, if the property copy.analysis.results.from.template is set to true,
 
 	Include Analysis Discoveries in Clone
 
-* connector.x.furnished_by: optional parameter to set the "Furnished By" property of the project
-* connector.x.source_code_url: optional paramter to set the "Source Code URL" property of the project
+* **connector.x.furnished_by**: optional parameter to set the "Furnished By" property of the project
+* **connector.x.source_code_url**: optional paramter to set the "Source Code URL" property of the project
 
 ### To generate a standard report (optional)
 
-* connector.x.report_template_name: optional parameter to generate a Protex report post-scan. This property specifies the name of the Report Template, which determines which information to include in the report. Report Templates are defined in Protex under Tools > Policy Manager > Reports.
+* **connector.x.report_template_name**: optional parameter to generate a Protex report post-scan. This property specifies the name of the Report Template, which determines which information to include in the report. Report Templates are defined in Protex under Tools > Policy Manager > Reports.
 connector.x.report_filename: The file path/name of the generated report. The report format is indicated by the file extension:
  * For an HTML format report, specify a filename with a .html extension. 
  * For a Microsoft Excel format report, specify a filename with a .xls extension. This actually produces MS Office XML (Excel). Since the format is XML while the extension is .xls, as you open the file in Excel, you may get a dialog warning that the file format does not match the extension. You can click Yes on this dialog to open the file.
@@ -311,8 +311,8 @@ connector.x.report_filename: The file path/name of the generated report. The rep
 
 ### To generate a custom report (optional)
 
-* connector.x.custom_report_template_filename: optional parameter to generate a Protex report post-scan. This property specifies the file path to the Report Template file, an Excel (2007 or later) spreadsheet which contains one sheet per report section, and one column per report column.
-* connector.x.custom_report_filename: The file path/name of the generated report. The report format is indicated by the file extension:
+* **connector.x.custom_report_template_filename**: optional parameter to generate a Protex report post-scan. This property specifies the file path to the Report Template file, an Excel (2007 or later) spreadsheet which contains one sheet per report section, and one column per report column.
+* **connector.x.custom_report_filename**: The file path/name of the generated report. The report format is indicated by the file extension:
  * For an Microsoft Excel format (.xlsx) report, specify a filename with a .xlsx extension. 
  * For a Comma Separated Values (CSV) format report, specify a filename with any extension other than .xlsx.
 
@@ -355,16 +355,16 @@ As each sheet is populated, each column in the sheet will be populated with the 
 
 ## FileSystemConnector
 
-connector.x.repositoryURL: File path of the existing source code on disk.
+**connector.x.repositoryURL**: File path of the existing source code on disk.
 
 ## CVSConnector
 
-connector.x.server: hostname of the CVS server  
-connector.x.port: port number of the CVS server, default is 2401 
-connector.x.user: user account to authenticate against the CVS server 
-connector.x.password: CVS user password. See the Password Encryption section above.
-connector.x.repositoryURL: URL location of the CVS repository 
-connector.x.module: name of the module to checkout from the repository
+**connector.x.server**: hostname of the CVS server  
+**connector.x.port**: port number of the CVS server, default is 2401 
+**connector.x.user**: user account to authenticate against the CVS server 
+**connector.x.password**: CVS user password. See the Password Encryption section above.
+**connector.x.repositoryURL**: URL location of the CVS repository 
+**connector.x.module**: name of the module to checkout from the repository
 
 ## FTPConnector
 
